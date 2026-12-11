@@ -10,8 +10,8 @@ export default function Home() {
       <Navigation />
       <main className="min-h-screen bg-background">
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Contact />
       </main>
     </>

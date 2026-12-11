@@ -1,82 +1,96 @@
-import { Button } from "@/components/ui/button"
 import Image from "next/image"
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
+import { Github, Mail } from "lucide-react"
+
+import { profile } from "@/content/profile"
+import { Button } from "@/components/ui/button"
 
 export function Hero() {
   return (
-    <section id="home" className="section-space flex min-h-[calc(100svh-var(--header-height))] items-center justify-center">
-      <div className="site-container py-8">
-        <div className="space-y-8 text-center">
-          {/* Profile Image */}
-          <div className="relative mx-auto w-48 h-48 rounded-full overflow-hidden border-4 border-primary/20">
-            <Image
-              src="/developer-image.png"
-              alt="Bernard Edet Ekoli"
-              width={192}
-              height={192}
-              priority
-              sizes="192px"
-              className="w-full h-full object-cover scale-150 object-[center_20%] brightness-95 contrast-105"
-            />
-          </div>
-
-          {/* Main Content */}
-          <div className="space-y-6">
-            <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-foreground">
-              Bernard Edet Ekoli
-            </h1>
-
-            <p className="text-xl font-semibold text-primary sm:text-2xl">
-              Full-Stack Software Engineer
+    <section id="home" aria-labelledby="hero-heading" className="section-space">
+      <div className="site-container">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.75fr)] lg:gap-16">
+          <div className="order-1 space-y-6 sm:space-y-7">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground">
+              <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
+              {profile.availability}
             </p>
 
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I build and ship production web applications with React, Next.js, TypeScript, Node.js, and modern databases. I&apos;m currently expanding into AI application engineering, building LLM-powered features and RAG systems.
+            <div className="space-y-3">
+              <h1
+                id="hero-heading"
+                className="max-w-3xl text-[clamp(2.75rem,6.5vw,5rem)] font-semibold leading-[1.03] tracking-[-0.045em] text-foreground"
+              >
+                <span className="block text-lg font-medium leading-normal tracking-normal text-muted-foreground sm:text-xl">
+                  {profile.introduction}
+                </span>
+                {profile.displayName}
+              </h1>
+              <p className="text-xl font-semibold tracking-tight text-primary sm:text-2xl">
+                {profile.headline}
+              </p>
+            </div>
+
+            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {profile.description}
             </p>
+
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+              <Button size="lg" asChild className="font-medium">
+                <a href="#projects">Explore my work</a>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <a href={profile.links.cv} download>
+                  Download CV
+                </a>
+              </Button>
+            </div>
+
+            <div role="group" aria-label="Social links" className="flex items-center gap-1">
+              <Button variant="ghost" size="icon" asChild>
+                <a
+                  href={profile.links.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                >
+                  <Github aria-hidden="true" className="size-5" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href={`mailto:${profile.links.email}`} aria-label="Email Bernard">
+                  <Mail aria-hidden="true" className="size-5" />
+                </a>
+              </Button>
+            </div>
           </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button size="lg" asChild className="font-medium">
-              <a href="#projects">View My Work</a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <a href="#contact">Get In Touch</a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <a href="/Bernard_Ekoli_CV.pdf" download>
-                Download CV
-              </a>
-            </Button>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex justify-center space-x-6">
-            <Button variant="ghost" size="sm" asChild>
-              <a href="https://www.github.com/bernard-ekoli" target="_blank" rel="noopener noreferrer">
-                <Github className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </a>
-            </Button>
-            <Button variant="ghost" size="sm" asChild>
-              <a href="https://www.linkedin.com/in/bernard-ekoli-b03a1a301" target="_blank" rel="noopener noreferrer">
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </a>
-            </Button>
-            <Button variant="ghost" size="sm" asChild>
-              <a href="mailto:bernardedetekoli@gmail.com">
-                <Mail className="h-5 w-5" />
-                <span className="sr-only">Email</span>
-              </a>
-            </Button>
+          <div className="order-2 mx-auto w-full max-w-[18rem] sm:max-w-[20rem] lg:mx-0 lg:ml-auto lg:max-w-[24rem]">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+              <Image
+                src="/developer-image.png"
+                alt="Portrait of Bernard Ekoli"
+                fill
+                priority
+                sizes="(max-width: 639px) min(80vw, 18rem), (max-width: 1023px) 20rem, 24rem"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Scroll Indicator */}
-      <div aria-hidden="true" className="absolute bottom-6 left-1/2 -translate-x-1/2">
-        <ArrowDown className="size-5 text-muted-foreground" />
+        <div className="mt-12 border-t border-border pt-5 sm:mt-14 sm:flex sm:items-center sm:gap-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground sm:mb-0">
+            Core stack
+          </p>
+          <ul
+            aria-label="Core technologies"
+            className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-foreground sm:gap-x-7"
+          >
+            {profile.technologies.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, MapPin, Phone, Send } from "lucide-react"
+import { profile } from "@/content/profile"
 
 export function Contact() {
   const [loading, setLoading] = useState(false)
@@ -85,7 +86,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="font-medium text-foreground">Email</h4>
-                  <p className="text-muted-foreground">bernardedetekoli@gmail.com</p>
+                  <p className="text-muted-foreground">{profile.links.email}</p>
                 </div>
               </div>
 
