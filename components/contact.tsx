@@ -6,6 +6,7 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, MapPin, Phone, Send } from "lucide-react"
 
@@ -58,22 +59,22 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-20 bg-muted/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">Get In Touch</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Let's build something useful.
+    <section id="contact" className="section-space bg-muted/30">
+      <div className="site-container">
+        <div className="mb-12 text-center sm:mb-14">
+          <h2 className="section-heading mb-4 text-foreground">Get In Touch</h2>
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
+            Let&apos;s build something useful.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Contact Information */}
           <div className="space-y-8">
             <div>
-              <h3 className="font-serif text-2xl font-semibold text-foreground mb-6">Let's Connect</h3>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                I'm open to remote full-time, contract, and freelance opportunities. If you're building a product, improving an existing application, or need a developer to take ownership of a feature from idea to production, let's talk.
+              <h3 className="mb-5 text-xl font-semibold text-foreground sm:text-2xl">Let&apos;s Connect</h3>
+              <p className="mb-8 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                I&apos;m open to remote full-time, contract, and freelance opportunities. If you&apos;re building a product, improving an existing application, or need a developer to take ownership of a feature from idea to production, let&apos;s talk.
               </p>
             </div>
 
@@ -113,21 +114,21 @@ export function Contact() {
           {/* Contact Form */}
           <Card>
             <CardHeader>
-              <CardTitle className="font-serif text-xl">Send a Message</CardTitle>
+              <CardTitle className="text-lg font-semibold tracking-tight">Send a Message</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="name">
                       Name
-                    </label>
+                    </Label>
                     <Input id="name" name="name" value={formData.name} onChange={handleChange} required placeholder="Bernard/Your Company's Name" />
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium text-foreground">
+                    <Label htmlFor="email">
                       Email
-                    </label>
+                    </Label>
                     <Input
                       id="email"
                       name="email"
@@ -141,16 +142,16 @@ export function Contact() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="subject" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="subject">
                     Subject
-                  </label>
+                  </Label>
                   <Input id="subject" name="subject" value={formData.subject} onChange={handleChange} required placeholder="Short summary of what am building" />
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="message">
                     Message
-                  </label>
+                  </Label>
                   <Textarea
                     id="message"
                     name="message"

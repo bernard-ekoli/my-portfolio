@@ -1,55 +1,47 @@
-"use client"
-
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 import { ArrowDown, Github, Linkedin, Mail } from "lucide-react"
 
 export function Hero() {
-  const scrollToProjects = () => {
-    const element = document.getElementById("projects")
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center space-y-8">
+    <section id="home" className="section-space flex min-h-[calc(100svh-var(--header-height))] items-center justify-center">
+      <div className="site-container py-8">
+        <div className="space-y-8 text-center">
           {/* Profile Image */}
           <div className="relative mx-auto w-48 h-48 rounded-full overflow-hidden border-4 border-primary/20">
-            <img
+            <Image
               src="/developer-image.png"
               alt="Bernard Edet Ekoli"
+              width={192}
+              height={192}
+              priority
+              sizes="192px"
               className="w-full h-full object-cover scale-150 object-[center_20%] brightness-95 contrast-105"
             />
           </div>
 
           {/* Main Content */}
           <div className="space-y-6">
-            <h1 className="font-serif text-4xl md:text-6xl font-bold text-foreground">
+            <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-[1.05] tracking-tight text-foreground">
               Bernard Edet Ekoli
             </h1>
 
-            <p className="font-serif text-xl md:text-2xl text-primary font-semibold">
+            <p className="text-xl font-semibold text-primary sm:text-2xl">
               Full-Stack Software Engineer
             </p>
 
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              I build and ship production web applications with React, Next.js, TypeScript, Node.js, and modern databases. I'm currently expanding into AI application engineering, building LLM-powered features and RAG systems.
+            <p className="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              I build and ship production web applications with React, Next.js, TypeScript, Node.js, and modern databases. I&apos;m currently expanding into AI application engineering, building LLM-powered features and RAG systems.
             </p>
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button size="lg" onClick={scrollToProjects} className="font-medium">
-              View My Work
+          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button size="lg" asChild className="font-medium">
+              <a href="#projects">View My Work</a>
             </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              Get In Touch
+            <Button variant="outline" size="lg" asChild>
+              <a href="#contact">Get In Touch</a>
             </Button>
             <Button variant="outline" size="lg" asChild>
               <a href="/Bernard_Ekoli_CV.pdf" download>
@@ -83,8 +75,8 @@ export function Hero() {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <ArrowDown className="h-6 w-6 text-muted-foreground" />
+      <div aria-hidden="true" className="absolute bottom-6 left-1/2 -translate-x-1/2">
+        <ArrowDown className="size-5 text-muted-foreground" />
       </div>
     </section>
   )

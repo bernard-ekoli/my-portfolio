@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import Image from "next/image"
 import { ExternalLink, Github } from "lucide-react"
 
 export function Projects() {
@@ -38,28 +39,30 @@ export function Projects() {
   ]
 
   return (
-    <section id="projects" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">Featured Projects</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A selection of products and client work I've built and shipped.
+    <section id="projects" className="section-space">
+      <div className="site-container">
+        <div className="mb-12 text-center sm:mb-14">
+          <h2 className="section-heading mb-4 text-foreground">Featured Projects</h2>
+          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
+            A selection of products and client work I&apos;ve built and shipped.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <Card key={index} className="group hover:shadow-lg transition-shadow duration-300">
-              <div className="aspect-video overflow-hidden rounded-t-lg">
-                <img
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <Card key={project.title} className="surface-card group hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+              <div className="relative aspect-video overflow-hidden rounded-t-lg">
+                <Image
                   src={project.image || "/placeholder.svg"}
                   alt={project.title}
+                  fill
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle className="font-serif text-xl">{project.title}</CardTitle>
+                  <CardTitle className="text-lg font-semibold tracking-tight sm:text-xl">{project.title}</CardTitle>
                   <Badge
                     variant={
                       project.status === "Completed"
@@ -77,8 +80,8 @@ export function Projects() {
               <CardContent>
                 <div className="space-y-4">
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, techIndex) => (
-                      <Badge key={techIndex} variant="outline" className="text-xs">
+                    {project.technologies.map((tech) => (
+                      <Badge key={tech} variant="outline" className="text-xs">
                         {tech}
                       </Badge>
                     ))}

@@ -1,97 +1,141 @@
-"use client"
+'use client'
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { Menu, X } from 'lucide-react'
+
+import { ThemeToggle } from '@/components/theme-toggle'
+import { Button } from '@/components/ui/button'
+
+const navItems = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+]
 
 export function Navigation() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState("home")
+  const [activeSection, setActiveSection] = useState('home')
+  const isHomePage = pathname === '/'
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["home", "about", "projects", "contact"]
-      const scrollPosition = window.scrollY + 100
+    if (!isHomePage) {
+      return
+    }
 
-      for (const section of sections) {
-        const element = document.getElementById(section)
-        if (element) {
-          const { offsetTop, offsetHeight } = element
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
-          }
+    const sections = navItems
+      .map(({ id }) => document.getElementById(id))
+      .filter((section): section is HTMLElement => section !== null)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+
+        if (visibleSections[0]) {
+          setActiveSection(visibleSections[0].target.id)
         }
+      },
+      {
+        rootMargin: '-20% 0px -65% 0px',
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+      }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [isHomePage])
+
+  useEffect(() => {
+    if (!isOpen) {
+      return
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        document.getElementById('mobile-navigation-toggle')?.focus()
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [isOpen])
 
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-    }
-    setIsOpen(false)
-  }
+  const sectionHref = (id: string) =>
+    `${isHomePage ? '' : '/'}#${id}`
 
-  const navItems = [
-    { id: "home", label: "Home" },
-    { id: "about", label: "About" },
-    { id: "projects", label: "Projects" },
-    { id: "contact", label: "Contact" },
-  ]
+  const renderLinks = (mobile = false) =>
+    navItems.map((item) => {
+      const isActive = isHomePage && activeSection === item.id
+
+      return (
+        <a
+          key={item.id}
+          href={sectionHref(item.id)}
+          aria-current={isActive ? 'location' : undefined}
+          onClick={() => {
+            setActiveSection(item.id)
+            setIsOpen(false)
+          }}
+          className={`rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150 hover:bg-accent hover:text-accent-foreground focus-visible:outline-offset-2 ${
+            isActive ? 'text-foreground' : 'text-muted-foreground'
+          } ${mobile ? 'block w-full' : ''}`}
+        >
+          {item.label}
+        </a>
+      )
+    })
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <a href="#">
-            <div className="font-serif font-bold text-xl text-primary cursor-pointer">Bernard Ekoli</div>
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
+      <div className="site-container">
+        <div className="flex min-h-[var(--header-height)] items-center justify-between gap-4">
+          <a
+            href={sectionHref('home')}
+            onClick={() => setActiveSection('home')}
+            className="shrink-0 rounded-sm text-base font-semibold tracking-tight text-foreground focus-visible:outline-offset-4 sm:text-lg"
+          >
+            Bernard Ekoli
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`text-sm font-medium transition-colors hover:text-primary cursor-pointer ${activeSection === item.id ? "text-primary" : "text-muted-foreground"
-                  }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
+            {renderLinks()}
+          </nav>
 
-          {/* Mobile Navigation Button */}
-          <div className="md:hidden">
-            <Button variant="ghost" size="sm" onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              id="mobile-navigation-toggle"
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+              onClick={() => setIsOpen((open) => !open)}
+            >
+              {isOpen ? (
+                <X aria-hidden="true" className="size-5" />
+              ) : (
+                <Menu aria-hidden="true" className="size-5" />
+              )}
             </Button>
           </div>
         </div>
 
-        {/* Mobile Navigation Menu */}
-        {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-background border-t border-border">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`block px-3 py-2 text-base font-medium transition-colors hover:text-primary ${activeSection === item.id ? "text-primary" : "text-muted-foreground"
-                    }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          hidden={!isOpen}
+          className="border-t border-border py-3 md:hidden"
+        >
+          <div className="flex flex-col gap-1">{renderLinks(true)}</div>
+        </nav>
       </div>
-    </nav>
+    </header>
   )
 }
