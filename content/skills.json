@@ -1,0 +1,106 @@
+{
+  "categories": [
+    {
+      "id": "frontend-engineering",
+      "title": "Frontend Engineering",
+      "description": "Building responsive web applications, reusable interfaces and component-based frontend architectures.",
+      "icon": "monitor",
+      "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS"],
+      "capabilities": [
+        "Responsive interface development",
+        "Component architecture",
+        "REST API integration",
+        "Dashboard development",
+        "Form handling and validation"
+      ],
+      "learningStatus": null,
+      "published": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "backend-engineering",
+      "title": "Backend Engineering",
+      "description": "Developing APIs, authentication workflows and modular backend applications.",
+      "icon": "server",
+      "technologies": ["Node.js", "Express.js", "NestJS", "Python", "FastAPI", "Zod", "Pydantic"],
+      "capabilities": [
+        "REST API development",
+        "Authentication and authorization",
+        "Request validation",
+        "Rate limiting",
+        "Modular backend architecture",
+        "Database integration"
+      ],
+      "learningStatus": null,
+      "published": true,
+      "displayOrder": 2
+    },
+    {
+      "id": "applied-ai-engineering",
+      "title": "Applied AI Engineering",
+      "description": "Developing LLM-powered applications and integrating intelligent functionality into software products.",
+      "icon": "brain",
+      "technologies": [
+        "Python",
+        "LangChain",
+        "LLM APIs",
+        "Retrieval-augmented generation (RAG)",
+        "Embeddings",
+        "Vector databases",
+        "ChromaDB",
+        "Structured LLM outputs",
+        "Prompt engineering"
+      ],
+      "capabilities": [
+        "Document processing and retrieval",
+        "Embedding pipelines",
+        "Vector similarity search",
+        "AI assistant development",
+        "Structured response validation",
+        "AI integration through APIs"
+      ],
+      "learningStatus": null,
+      "published": true,
+      "displayOrder": 3
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "description": "Designing and integrating data storage solutions for software applications.",
+      "icon": "database",
+      "technologies": ["MongoDB", "PostgreSQL", "SQL", "Firebase Firestore"],
+      "capabilities": [
+        "Database integration",
+        "Data modeling",
+        "CRUD operations",
+        "Query development",
+        "Application data persistence"
+      ],
+      "learningStatus": null,
+      "published": true,
+      "displayOrder": 4
+    },
+    {
+      "id": "development-and-deployment",
+      "title": "Development and Deployment",
+      "description": "Using development tools and deployment platforms to build, maintain and ship software.",
+      "icon": "wrench",
+      "technologies": ["Git", "GitHub", "Docker", "Vercel", "Render"],
+      "capabilities": [],
+      "learningStatus": null,
+      "published": true,
+      "displayOrder": 5
+    },
+    {
+      "id": "mobile-development",
+      "title": "Mobile Development",
+      "description": "Currently expanding into cross-platform mobile application development.",
+      "icon": "smartphone",
+      "technologies": ["React Native", "Expo"],
+      "capabilities": [],
+      "learningStatus": "Currently Learning",
+      "published": true,
+      "displayOrder": 6
+    }
+  ]
+}

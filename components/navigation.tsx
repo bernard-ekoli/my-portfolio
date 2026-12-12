@@ -6,26 +6,21 @@ import { Menu, X } from 'lucide-react'
 
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
-
-const navItems = [
-  { id: 'home', label: 'Home' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
-]
+import { navigationItems } from '@/content/navigation'
 
 export function Navigation() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const isHomePage = pathname === '/'
+  const isProjectPage = pathname === '/projects' || pathname.startsWith('/projects/')
 
   useEffect(() => {
     if (!isHomePage) {
       return
     }
 
-    const sections = navItems
+    const sections = navigationItems
       .map(({ id }) => document.getElementById(id))
       .filter((section): section is HTMLElement => section !== null)
     const observer = new IntersectionObserver(
@@ -68,8 +63,10 @@ export function Navigation() {
     `${isHomePage ? '' : '/'}#${id}`
 
   const renderLinks = (mobile = false) =>
-    navItems.map((item) => {
-      const isActive = isHomePage && activeSection === item.id
+    navigationItems.map((item) => {
+      const isActive = isHomePage
+        ? activeSection === item.id
+        : isProjectPage && item.id === 'projects'
 
       return (
         <a
@@ -90,52 +87,60 @@ export function Navigation() {
     })
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
-      <div className="site-container">
-        <div className="flex min-h-[var(--header-height)] items-center justify-between gap-4">
-          <a
-            href={sectionHref('home')}
-            onClick={() => setActiveSection('home')}
-            className="shrink-0 rounded-sm text-base font-semibold tracking-tight text-foreground focus-visible:outline-offset-4 sm:text-lg"
-          >
-            Bernard Ekoli
-          </a>
-
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-            {renderLinks()}
-          </nav>
-
-          <div className="flex items-center gap-1">
-            <ThemeToggle />
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              id="mobile-navigation-toggle"
-              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={isOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setIsOpen((open) => !open)}
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-foreground focus:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/90">
+        <div className="site-container">
+          <div className="flex min-h-[var(--header-height)] items-center justify-between gap-4">
+            <a
+              href={sectionHref('home')}
+              onClick={() => setActiveSection('home')}
+              className="shrink-0 rounded-sm text-base font-semibold tracking-tight text-foreground focus-visible:outline-offset-4 sm:text-lg"
             >
-              {isOpen ? (
-                <X aria-hidden="true" className="size-5" />
-              ) : (
-                <Menu aria-hidden="true" className="size-5" />
-              )}
-            </Button>
-          </div>
-        </div>
+              Bernard Ekoli
+            </a>
 
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          hidden={!isOpen}
-          className="border-t border-border py-3 md:hidden"
-        >
-          <div className="flex flex-col gap-1">{renderLinks(true)}</div>
-        </nav>
-      </div>
-    </header>
+            <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+              {renderLinks()}
+            </nav>
+
+            <div className="flex items-center gap-1">
+              <ThemeToggle />
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="lg:hidden"
+                id="mobile-navigation-toggle"
+                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={isOpen}
+                aria-controls="mobile-navigation"
+                onClick={() => setIsOpen((open) => !open)}
+              >
+                {isOpen ? (
+                  <X aria-hidden="true" className="size-5" />
+                ) : (
+                  <Menu aria-hidden="true" className="size-5" />
+                )}
+              </Button>
+            </div>
+          </div>
+
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            hidden={!isOpen}
+            className="border-t border-border py-3 lg:hidden"
+          >
+            <div className="flex flex-col gap-1">{renderLinks(true)}</div>
+          </nav>
+        </div>
+      </header>
+    </>
   )
 }

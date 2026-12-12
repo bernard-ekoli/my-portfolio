@@ -2,12 +2,21 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { ThemeProvider } from '@/components/theme-provider'
+import { SiteFooter } from '@/components/site-footer'
+import { createPageMetadata } from '@/lib/seo'
+import { getSiteUrl } from '@/lib/site-url'
 import './globals.css'
 
-export const metadata: Metadata = {
-  title: 'Bernard Edet Ekoli — Full-Stack & Applied AI Engineer',
+const siteUrl = getSiteUrl()
+const homeMetadata = createPageMetadata({
+  title: 'Bernard Ekoli — Full-Stack & Applied AI Engineer',
   description:
-    'Portfolio of Bernard Edet Ekoli, Full-Stack & Applied AI Engineer.',
+    'Bernard Edet Ekoli is a Full-Stack & Applied AI Engineer building web applications, backend systems and AI-powered products.',
+})
+
+export const metadata: Metadata = {
+  ...homeMetadata,
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   icons: {
     icon: '/developer-image.png',
   },
@@ -33,6 +42,7 @@ export default function RootLayout({
           storageKey="portfolio-theme"
         >
           {children}
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>

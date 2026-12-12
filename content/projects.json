@@ -1,0 +1,226 @@
+{
+  "featuredProjects": [
+    "obeten",
+    "ekmark",
+    "thenigerianproperties"
+  ],
+  "projects": [
+    {
+      "id": "obeten",
+      "slug": "obeten",
+      "name": "Obeten",
+      "published": true,
+      "status": "in-development",
+      "category": "Applied AI / Full-Stack Engineering",
+      "projectType": "personal-product",
+      "role": "Founder and Software Engineer",
+      "description": "An AI-powered job discovery platform designed to help job seekers find relevant employment opportunities without manually searching across multiple job boards.",
+      "technologies": [
+        { "name": "Next.js", "status": "current-direction" },
+        { "name": "TypeScript", "status": "current-direction" },
+        { "name": "Python", "status": "current-direction" },
+        { "name": "FastAPI", "status": "current-direction" },
+        { "name": "MongoDB", "status": "current-direction" },
+        { "name": "LLM integration", "status": "current-direction" },
+        { "name": "Structured AI outputs", "status": "current-direction" },
+        { "name": "Job ingestion and matching pipelines", "status": "current-direction" }
+      ],
+      "image": null,
+      "gallery": [],
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "caseStudy": {
+        "overview": "Obeten is a personal product in development for job seekers navigating opportunities across multiple job platforms.",
+        "problem": "Job seekers spend significant time searching across fragmented job platforms, filtering irrelevant listings and identifying opportunities that match their skills.",
+        "solution": "Obeten aims to aggregate job opportunities and use AI-assisted matching to return a small selection of roles based on a user's professional profile and preferences. Each successful search is designed to return three relevant opportunities rather than overwhelming users with large lists.",
+        "implementedFeatures": [],
+        "plannedFeatures": [
+          "Job data aggregation",
+          "AI-assisted job matching",
+          "Structured search results",
+          "Search usage limits",
+          "Authentication",
+          "Saved search results",
+          "Relevant job recommendations",
+          "Downloadable search results"
+        ],
+        "architecture": {
+          "label": "Current technical direction",
+          "details": [
+            "Next.js frontend with TypeScript",
+            "Python and FastAPI",
+            "MongoDB",
+            "LLM integration and structured AI outputs",
+            "Job ingestion and matching pipelines"
+          ]
+        },
+        "engineeringDecisions": null,
+        "technicalChallenges": null,
+        "currentDevelopmentFocus": null
+      }
+    },
+    {
+      "id": "ekmark",
+      "slug": "ekmark",
+      "name": "EkMark",
+      "published": true,
+      "status": "live",
+      "category": "SaaS / Full-Stack Engineering",
+      "projectType": "personal-product",
+      "role": "Founder and Full-Stack Software Engineer",
+      "description": "A web-based image watermarking SaaS that allows users to apply customizable text watermarks to multiple images without creating an account.",
+      "technologies": [
+        { "name": "Next.js", "status": "implemented" },
+        { "name": "React", "status": "implemented" },
+        { "name": "TypeScript", "status": "implemented" },
+        { "name": "Tailwind CSS", "status": "implemented" },
+        { "name": "Node.js", "status": "implemented" },
+        { "name": "Express", "status": "implemented" },
+        { "name": "Sharp", "status": "implemented" },
+        { "name": "Multer", "status": "implemented" },
+        { "name": "Zod", "status": "implemented" },
+        { "name": "Firebase Firestore", "status": "implemented" }
+      ],
+      "image": {
+        "src": "/ekmark-image.png",
+        "alt": "Screenshot of the EkMark image watermarking application"
+      },
+      "gallery": [],
+      "liveUrl": "https://ekmark.ekolix.com.ng/",
+      "repositoryUrl": "https://github.com/bernard-ekoli/ekmark-frontend.git",
+      "caseStudy": {
+        "overview": "EkMark is a live image-watermarking SaaS for people who need to process multiple images without repeating manual editing steps or creating an account.",
+        "problem": "Users who need to watermark multiple images often rely on repetitive manual editing workflows.",
+        "solution": "A browser-accessible application allows users to upload, customize and process multiple images through a dedicated backend image-processing API.",
+        "implementedFeatures": [
+          "Batch processing of up to 10 images",
+          "Text watermark customization",
+          "Configurable font size",
+          "Configurable watermark positioning",
+          "Image upload validation",
+          "PNG and JPG support",
+          "Account-free usage",
+          "IP-based rate limiting"
+        ],
+        "plannedFeatures": [],
+        "architecture": {
+          "label": "Implemented architecture",
+          "details": [
+            "Separate frontend and backend deployments",
+            "REST API for image-processing operations",
+            "Server-side image processing",
+            "Request validation and rate limiting for public API usage",
+            "Frontend deployed on Vercel and backend on Render",
+            "SEO implementation including sitemap and metadata configuration"
+          ]
+        },
+        "engineeringDecisions": null,
+        "technicalChallenges": null,
+        "currentDevelopmentFocus": null
+      }
+    },
+    {
+      "id": "thenigerianproperties",
+      "slug": "thenigerianproperties",
+      "name": "TheNigerianProperties",
+      "published": true,
+      "status": "live",
+      "category": "Real Estate / Full-Stack Engineering",
+      "projectType": "client-project",
+      "role": "Full-Stack Software Engineer",
+      "description": "A real estate listing platform that connects property seekers with available properties and agents through searchable listings and dedicated management workflows.",
+      "technologies": [
+        { "name": "Next.js", "status": "implemented" },
+        { "name": "React", "status": "implemented" },
+        { "name": "TypeScript", "status": "implemented" },
+        { "name": "Node.js", "status": "implemented" },
+        { "name": "Express", "status": "implemented" },
+        { "name": "MongoDB", "status": "implemented" }
+      ],
+      "image": {
+        "src": "/theNigeriapropertiesimage.png",
+        "alt": "Screenshot of TheNigerianProperties real estate platform"
+      },
+      "gallery": [],
+      "liveUrl": "https://thenigerianproperties.com/",
+      "repositoryUrl": "https://github.com/bernard-ekoli/theNigerianPropertiesFrontend.git",
+      "caseStudy": {
+        "overview": "TheNigerianProperties is a live real estate platform for property seekers, agents and administrators.",
+        "problem": "Property seekers need a convenient way to discover relevant properties, while agents and administrators need tools to manage listings and enquiries.",
+        "solution": "A full-stack platform provides property discovery, search, filtering, administrative management and agent enquiry workflows.",
+        "implementedFeatures": [
+          "Property listings",
+          "Property search",
+          "Advanced filtering",
+          "Administrative property management",
+          "Agent dashboard",
+          "Property enquiry routing"
+        ],
+        "plannedFeatures": [],
+        "architecture": {
+          "label": "Implemented architecture",
+          "details": [
+            "Separate frontend and backend application layers",
+            "REST API integration",
+            "Database-backed property listings",
+            "Administrative and agent workflows",
+            "Search and filtering functionality"
+          ]
+        },
+        "engineeringDecisions": null,
+        "technicalChallenges": null,
+        "currentDevelopmentFocus": null
+      }
+    },
+    {
+      "id": "thenigerianhotels",
+      "slug": "thenigerianhotels",
+      "name": "TheNigerianHotels",
+      "published": true,
+      "status": "in-development",
+      "category": "Hospitality / Full-Stack Engineering",
+      "projectType": "client-project",
+      "role": "Full-Stack Software Engineer",
+      "description": "A hotel discovery and booking platform designed to help users find accommodation while providing hotel owners with tools to manage their listings.",
+      "technologies": [
+        { "name": "Next.js", "status": "current-direction" },
+        { "name": "TypeScript", "status": "current-direction" },
+        { "name": "Tailwind CSS", "status": "current-direction" },
+        { "name": "Python", "status": "current-direction" },
+        { "name": "FastAPI", "status": "current-direction" },
+        { "name": "REST API architecture", "status": "current-direction" },
+        { "name": "Flutterwave payment integration", "status": "planned" }
+      ],
+      "image": null,
+      "gallery": [],
+      "liveUrl": null,
+      "repositoryUrl": null,
+      "caseStudy": {
+        "overview": "TheNigerianHotels is an active client project focused on hotel discovery and booking, with management tools for hotel owners.",
+        "problem": "Hotel discovery and reservation workflows can be fragmented, while hotel owners need a convenient way to advertise available accommodation and manage bookings.",
+        "solution": "The product direction is a centralized hotel marketplace where customers can discover hotels, make reservations and receive booking confirmation codes, while hotel owners manage their listings.",
+        "implementedFeatures": [],
+        "plannedFeatures": [
+          "Hotel registration and listing management",
+          "Location-based hotel discovery",
+          "Hotel search and filtering",
+          "Booking workflows",
+          "Booking confirmation codes",
+          "Hotel owner management features",
+          "Flutterwave payment integration"
+        ],
+        "architecture": {
+          "label": "Current technical direction",
+          "details": [
+            "Next.js frontend with TypeScript and Tailwind CSS",
+            "Python and FastAPI",
+            "REST API architecture"
+          ]
+        },
+        "engineeringDecisions": null,
+        "technicalChallenges": null,
+        "currentDevelopmentFocus": null
+      }
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 import { Moon, Sun } from 'lucide-react'
 
@@ -8,35 +7,22 @@ import { Button } from '@/components/ui/button'
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const isDark = resolvedTheme === 'dark'
+  const isDark = resolvedTheme !== 'light'
+  const label = `Switch to ${isDark ? 'light' : 'dark'} theme`
 
   return (
     <Button
       type="button"
       variant="ghost"
       size="icon"
-      aria-label={
-        mounted
-          ? `Switch to ${isDark ? 'light' : 'dark'} theme`
-          : 'Toggle color theme'
-      }
-      title={mounted ? `Switch to ${isDark ? 'light' : 'dark'} theme` : undefined}
+      aria-label={label}
+      title={label}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
     >
-      {mounted ? (
-        isDark ? (
-          <Sun aria-hidden="true" className="size-4" />
-        ) : (
-          <Moon aria-hidden="true" className="size-4" />
-        )
+      {isDark ? (
+        <Sun aria-hidden="true" className="size-4" />
       ) : (
-        <span aria-hidden="true" className="size-4" />
+        <Moon aria-hidden="true" className="size-4" />
       )}
     </Button>
   )

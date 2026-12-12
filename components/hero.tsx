@@ -3,8 +3,11 @@ import { Github, Mail } from "lucide-react"
 
 import { profile } from "@/content/profile"
 import { Button } from "@/components/ui/button"
+import { getPrimaryResume } from "@/lib/resumes"
 
 export function Hero() {
+  const primaryResume = getPrimaryResume()
+
   return (
     <section id="home" aria-labelledby="hero-heading" className="section-space">
       <div className="site-container">
@@ -39,11 +42,26 @@ export function Hero() {
                 <a href="#projects">Explore my work</a>
               </Button>
               <Button variant="outline" size="lg" asChild>
-                <a href={profile.links.cv} download>
-                  Download CV
+                <a
+                  href={primaryResume.available ? primaryResume.filePath : "#resume"}
+                  target={primaryResume.available ? "_blank" : undefined}
+                  rel={primaryResume.available ? "noopener noreferrer" : undefined}
+                  aria-label={
+                    primaryResume.available
+                      ? `View ${primaryResume.title} résumé (opens in a new tab)`
+                      : "View résumé options"
+                  }
+                >
+                  View résumé
                 </a>
               </Button>
             </div>
+            <a
+              href="#resume"
+              className="inline-flex rounded-sm text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-offset-4"
+            >
+              Browse role-specific résumés
+            </a>
 
             <div role="group" aria-label="Social links" className="flex items-center gap-1">
               <Button variant="ghost" size="icon" asChild>

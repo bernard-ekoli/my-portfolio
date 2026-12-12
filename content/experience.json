@@ -1,0 +1,42 @@
+{
+  "entries": [
+    {
+      "id": "ekolix-founder",
+      "organization": "EkoliX Limited",
+      "role": "Founder & Software Engineer",
+      "startDate": "November 2025",
+      "endDate": null,
+      "current": true,
+      "workArrangement": null,
+      "description": "Founded EkoliX Limited to develop software products and explore new product ideas.",
+      "responsibilities": [
+        "Own end-to-end product development, from technical planning and architecture to implementation and deployment.",
+        "Designed, developed and launched EkMark, a web-based image watermarking SaaS.",
+        "Currently developing Obeten, an AI-powered job discovery platform.",
+        "Work across frontend engineering, backend systems and applied AI development."
+      ],
+      "associatedProjectIds": ["ekmark", "obeten"],
+      "published": true,
+      "displayOrder": 1
+    },
+    {
+      "id": "freelance-software-engineer",
+      "organization": "Independent",
+      "role": "Freelance Software Engineer",
+      "startDate": "2022",
+      "endDate": null,
+      "current": true,
+      "workArrangement": "Remote / Freelance",
+      "description": "Developing software applications and business platforms for clients.",
+      "responsibilities": [
+        "Built and delivered web applications using modern frontend and backend technologies.",
+        "Developed TheNigerianProperties, a real estate listing platform with property discovery and management workflows.",
+        "Implemented REST APIs, database integrations and application interfaces.",
+        "Currently developing TheNigerianHotels, a hotel discovery and booking platform."
+      ],
+      "associatedProjectIds": ["thenigerianproperties", "thenigerianhotels"],
+      "published": true,
+      "displayOrder": 2
+    }
+  ]
+}

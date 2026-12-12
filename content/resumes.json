@@ -1,0 +1,64 @@
+{
+  "resumes": [
+    {
+      "id": "master",
+      "title": "Full-Stack & Applied AI Engineer",
+      "description": "A comprehensive overview of my software engineering experience, technical capabilities and applied AI development.",
+      "filePath": "/resumes/Bernard_Ekoli_Master_CV.pdf",
+      "downloadFileName": "Bernard_Ekoli_Master_CV.pdf",
+      "icon": "file-text",
+      "primary": true,
+      "published": true,
+      "displayOrder": 1,
+      "relevantSkills": ["Full-Stack Engineering", "Applied AI"]
+    },
+    {
+      "id": "applied-ai-engineer",
+      "title": "Applied AI Engineer",
+      "description": "Focused on LLM-powered applications, Python, FastAPI, retrieval-augmented generation and AI integration.",
+      "filePath": "/resumes/Bernard_Ekoli_Applied_AI_Engineer.pdf",
+      "downloadFileName": "Bernard_Ekoli_Applied_AI_Engineer.pdf",
+      "icon": "brain",
+      "primary": false,
+      "published": true,
+      "displayOrder": 2,
+      "relevantSkills": ["Python", "FastAPI", "LLM applications", "RAG"]
+    },
+    {
+      "id": "fullstack-engineer",
+      "title": "Full-Stack Software Engineer",
+      "description": "Focused on end-to-end application development, frontend interfaces, backend systems and product delivery.",
+      "filePath": "/resumes/Bernard_Ekoli_Fullstack_Engineer.pdf",
+      "downloadFileName": "Bernard_Ekoli_Fullstack_Engineer.pdf",
+      "icon": "layers",
+      "primary": false,
+      "published": true,
+      "displayOrder": 3,
+      "relevantSkills": ["Frontend Engineering", "Backend Engineering", "Product Delivery"]
+    },
+    {
+      "id": "backend-engineer",
+      "title": "Backend Software Engineer",
+      "description": "Focused on REST APIs, databases, authentication and backend application architecture.",
+      "filePath": "/resumes/Bernard_Ekoli_Backend_Engineer.pdf",
+      "downloadFileName": "Bernard_Ekoli_Backend_Engineer.pdf",
+      "icon": "server",
+      "primary": false,
+      "published": true,
+      "displayOrder": 4,
+      "relevantSkills": ["REST APIs", "Databases", "Authentication", "Backend Architecture"]
+    },
+    {
+      "id": "frontend-engineer",
+      "title": "Frontend Software Engineer",
+      "description": "Focused on React, Next.js, TypeScript, responsive interfaces and frontend application development.",
+      "filePath": "/resumes/Bernard_Ekoli_Frontend_Engineer.pdf",
+      "downloadFileName": "Bernard_Ekoli_Frontend_Engineer.pdf",
+      "icon": "panels-top-left",
+      "primary": false,
+      "published": true,
+      "displayOrder": 5,
+      "relevantSkills": ["React", "Next.js", "TypeScript", "Responsive Interfaces"]
+    }
+  ]
+}

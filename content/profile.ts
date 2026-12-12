@@ -9,7 +9,6 @@ export const profile = {
   links: {
     github: "https://www.github.com/bernard-ekoli",
     email: "bernardedetekoli@gmail.com",
-    cv: "/Bernard_Ekoli_CV.pdf",
   },
   about: {
     heading: "About me",
