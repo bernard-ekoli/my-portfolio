@@ -86,7 +86,7 @@
         "alt": "Screenshot of the EkMark image watermarking application"
       },
       "gallery": [],
-      "liveUrl": "https://ekmark.ekolix.com.ng/",
+      "liveUrl": "https://ekmark.vercel.app/",
       "repositoryUrl": "https://github.com/bernard-ekoli/ekmark-frontend.git",
       "caseStudy": {
         "overview": "EkMark is a live image-watermarking SaaS for people who need to process multiple images without repeating manual editing steps or creating an account.",
