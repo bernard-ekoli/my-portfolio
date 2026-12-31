@@ -1,8 +1,8 @@
 {
   "featuredProjects": [
     "obeten",
-    "ekmark",
-    "thenigerianproperties"
+    "thenigerianhotels",
+    "ekmark"
   ],
   "projects": [
     {
@@ -10,30 +10,43 @@
       "slug": "obeten",
       "name": "Obeten",
       "published": true,
-      "status": "in-development",
+      "status": "live",
       "category": "Applied AI / Full-Stack Engineering",
       "projectType": "personal-product",
       "role": "Founder and Software Engineer",
-      "description": "An AI-powered job discovery platform designed to help job seekers find relevant employment opportunities without manually searching across multiple job boards.",
+      "description": "A full-stack AI job matching platform that turns CVs into structured role comparisons, with match scores and evidence from each candidate's experience.",
       "technologies": [
-        { "name": "Next.js", "status": "current-direction" },
-        { "name": "TypeScript", "status": "current-direction" },
-        { "name": "Python", "status": "current-direction" },
-        { "name": "FastAPI", "status": "current-direction" },
-        { "name": "MongoDB", "status": "current-direction" },
-        { "name": "LLM integration", "status": "current-direction" },
-        { "name": "Structured AI outputs", "status": "current-direction" },
-        { "name": "Job ingestion and matching pipelines", "status": "current-direction" }
+        { "name": "Next.js", "status": "implemented" },
+        { "name": "React", "status": "implemented" },
+        { "name": "TypeScript", "status": "implemented" },
+        { "name": "Python", "status": "implemented" },
+        { "name": "FastAPI", "status": "implemented" },
+        { "name": "LangChain", "status": "implemented" },
+        { "name": "Groq LLM integration", "status": "implemented" },
+        { "name": "JavaScript", "status": "implemented" },
+        { "name": "CSS", "status": "implemented" }
       ],
-      "image": null,
+      "image": {
+        "src": "/obetenDisplayImage.png",
+        "alt": "Obeten homepage showing its CV-based job matching service"
+      },
       "gallery": [],
-      "liveUrl": null,
+      "liveUrl": "https://www.obeten.ng/",
       "repositoryUrl": null,
+      "repositories": [
+        { "label": "Frontend", "url": "https://github.com/bernard-ekoli/obeten-frontend.git", "private": true },
+        { "label": "Backend", "url": "https://github.com/bernard-ekoli/obeten-backend.git", "private": true }
+      ],
       "caseStudy": {
-        "overview": "Obeten is a personal product in development for job seekers navigating opportunities across multiple job platforms.",
-        "problem": "Job seekers spend significant time searching across fragmented job platforms, filtering irrelevant listings and identifying opportunities that match their skills.",
-        "solution": "Obeten aims to aggregate job opportunities and use AI-assisted matching to return a small selection of roles based on a user's professional profile and preferences. Each successful search is designed to return three relevant opportunities rather than overwhelming users with large lists.",
-        "implementedFeatures": [],
+        "overview": "Obeten helps job seekers find remote roles that fit their experience by matching a CV against job requirements.",
+        "problem": "Searching for remote work takes time, and it can be difficult to tell how closely a role fits a candidate's experience.",
+        "solution": "The user provides a CV and role details. A Groq LLM extracts relevant skills and experience, then returns a percentage match with the factors behind the result.",
+        "implementedFeatures": [
+          "CV upload and role matching",
+          "AI-generated match percentage",
+          "Match factors based on CV experience and role requirements",
+          "Remote, hybrid and on-site job discovery"
+        ],
         "plannedFeatures": [
           "Job data aggregation",
           "AI-assisted job matching",
@@ -45,17 +58,21 @@
           "Downloadable search results"
         ],
         "architecture": {
-          "label": "Current technical direction",
+          "label": "Implemented architecture",
           "details": [
-            "Next.js frontend with TypeScript",
-            "Python and FastAPI",
-            "MongoDB",
-            "LLM integration and structured AI outputs",
-            "Job ingestion and matching pipelines"
+            "Next.js and React frontend with TypeScript",
+            "Python and FastAPI backend for CV processing and LLM calls",
+            "LangChain integration with Groq",
+            "Structured match scores based on role requirements and CV details"
           ]
         },
-        "engineeringDecisions": null,
-        "technicalChallenges": null,
+        "engineeringDecisions": [
+          "Kept LLM processing in Python with FastAPI to support the AI workflow.",
+          "Used TypeScript on the Next.js frontend for a clear, typed interface."
+        ],
+        "technicalChallenges": [
+          "Turning unstructured CV content into consistent, role-specific match factors and a useful percentage score."
+        ],
         "currentDevelopmentFocus": null
       }
     },
@@ -68,7 +85,7 @@
       "category": "SaaS / Full-Stack Engineering",
       "projectType": "personal-product",
       "role": "Founder and Full-Stack Software Engineer",
-      "description": "A web-based image watermarking SaaS that allows users to apply customizable text watermarks to multiple images without creating an account.",
+      "description": "A batch image watermarking tool with customizable text, placement and sizing, built to avoid restrictive per-image paywalls.",
       "technologies": [
         { "name": "Next.js", "status": "implemented" },
         { "name": "React", "status": "implemented" },
@@ -88,10 +105,14 @@
       "gallery": [],
       "liveUrl": "https://ekmark.vercel.app/",
       "repositoryUrl": "https://github.com/bernard-ekoli/ekmark-frontend.git",
+      "repositories": [
+        { "label": "Frontend", "url": "https://github.com/bernard-ekoli/ekmark-frontend.git" },
+        { "label": "Backend", "url": "https://github.com/bernard-ekoli/ekmark-backend.git" }
+      ],
       "caseStudy": {
-        "overview": "EkMark is a live image-watermarking SaaS for people who need to process multiple images without repeating manual editing steps or creating an account.",
+        "overview": "EkMark is a live image watermarking tool for users who need to process batches without repeating manual edits or creating an account.",
         "problem": "Users who need to watermark multiple images often rely on repetitive manual editing workflows.",
-        "solution": "A browser-accessible application allows users to upload, customize and process multiple images through a dedicated backend image-processing API.",
+        "solution": "A Next.js interface sends validated image batches and watermark settings to an Express API, which processes the files server-side with Sharp.",
         "implementedFeatures": [
           "Batch processing of up to 10 images",
           "Text watermark customization",
@@ -114,8 +135,13 @@
             "SEO implementation including sitemap and metadata configuration"
           ]
         },
-        "engineeringDecisions": null,
-        "technicalChallenges": null,
+        "engineeringDecisions": [
+          "Separated the Next.js interface from the Express image API.",
+          "Used Sharp for server-side processing, with validation and rate limiting on public upload routes."
+        ],
+        "technicalChallenges": [
+          "Supporting reliable batch uploads while keeping watermark settings and image formats consistent across files."
+        ],
         "currentDevelopmentFocus": null
       }
     },
@@ -128,14 +154,15 @@
       "category": "Real Estate / Full-Stack Engineering",
       "projectType": "client-project",
       "role": "Full-Stack Software Engineer",
-      "description": "A real estate listing platform that connects property seekers with available properties and agents through searchable listings and dedicated management workflows.",
+      "description": "A property platform for browsing rentals, leases and sales, with search, agent workflows and an AI assistant to guide visitors.",
       "technologies": [
         { "name": "Next.js", "status": "implemented" },
         { "name": "React", "status": "implemented" },
         { "name": "TypeScript", "status": "implemented" },
         { "name": "Node.js", "status": "implemented" },
         { "name": "Express", "status": "implemented" },
-        { "name": "MongoDB", "status": "implemented" }
+        { "name": "MongoDB", "status": "implemented" },
+        { "name": "LLM integration", "status": "implemented" }
       ],
       "image": {
         "src": "/theNigeriapropertiesimage.png",
@@ -144,10 +171,14 @@
       "gallery": [],
       "liveUrl": "https://thenigerianproperties.com/",
       "repositoryUrl": "https://github.com/bernard-ekoli/theNigerianPropertiesFrontend.git",
+      "repositories": [
+        { "label": "Frontend", "url": "https://github.com/bernard-ekoli/theNigerianPropertiesFrontend.git", "private": true },
+        { "label": "Backend", "url": "https://github.com/bernard-ekoli/theNigerianPropertiesBackend.git", "private": true }
+      ],
       "caseStudy": {
-        "overview": "TheNigerianProperties is a live real estate platform for property seekers, agents and administrators.",
+        "overview": "TheNigerianProperties is a client platform for finding properties to rent, lease or buy, with tools for agents and administrators.",
         "problem": "Property seekers need a convenient way to discover relevant properties, while agents and administrators need tools to manage listings and enquiries.",
-        "solution": "A full-stack platform provides property discovery, search, filtering, administrative management and agent enquiry workflows.",
+        "solution": "A Next.js frontend uses an Express API and MongoDB-backed listings for property discovery, management and enquiries. An LLM assistant helps visitors navigate the site.",
         "implementedFeatures": [
           "Property listings",
           "Property search",
@@ -164,61 +195,190 @@
             "REST API integration",
             "Database-backed property listings",
             "Administrative and agent workflows",
-            "Search and filtering functionality"
+            "Search and filtering functionality",
+            "LLM-powered visitor assistance"
           ]
         },
-        "engineeringDecisions": null,
-        "technicalChallenges": null,
+        "engineeringDecisions": [
+          "Connected a Next.js interface to an Express API and MongoDB listing data.",
+          "Added search, filters, agent workflows and LLM assistance for site navigation."
+        ],
+        "technicalChallenges": [
+          "Keeping property discovery clear across different transaction types while supporting agent and administrator workflows."
+        ],
         "currentDevelopmentFocus": null
       }
     },
     {
       "id": "thenigerianhotels",
-      "slug": "thenigerianhotels",
-      "name": "TheNigerianHotels",
+      "slug": "allnigerianhotels",
+      "name": "All Nigerian Hotels",
       "published": true,
-      "status": "in-development",
+        "status": "live",
       "category": "Hospitality / Full-Stack Engineering",
       "projectType": "client-project",
       "role": "Full-Stack Software Engineer",
-      "description": "A hotel discovery and booking platform designed to help users find accommodation while providing hotel owners with tools to manage their listings.",
+      "description": "A hotel search and booking site where guests compare rooms and prices, request a stay and get a booking code after confirmation.",
       "technologies": [
-        { "name": "Next.js", "status": "current-direction" },
-        { "name": "TypeScript", "status": "current-direction" },
-        { "name": "Tailwind CSS", "status": "current-direction" },
-        { "name": "Python", "status": "current-direction" },
-        { "name": "FastAPI", "status": "current-direction" },
-        { "name": "REST API architecture", "status": "current-direction" },
-        { "name": "Flutterwave payment integration", "status": "planned" }
+        { "name": "Next.js", "status": "implemented" },
+        { "name": "React", "status": "implemented" },
+        { "name": "TypeScript", "status": "implemented" },
+        { "name": "JavaScript", "status": "implemented" },
+        { "name": "CSS", "status": "implemented" },
+        { "name": "Node.js", "status": "implemented" },
+        { "name": "Express", "status": "implemented" },
+        { "name": "LLM integration", "status": "implemented" },
+        { "name": "REST APIs", "status": "implemented" }
       ],
-      "image": null,
+      "image": {
+        "src": "/allNigerianHotelsDisplayImage.png",
+        "alt": "All Nigerian Hotels homepage with hotel search form"
+      },
       "gallery": [],
-      "liveUrl": null,
+      "liveUrl": "https://www.allnigerianhotels.com/",
       "repositoryUrl": null,
+      "repositories": [
+        { "label": "Frontend", "url": "https://github.com/bernard-ekoli/the-Nigerian-Hotels.git", "private": true },
+        { "label": "Backend", "url": "https://github.com/bernard-ekoli/the-Nigerian-HotelsBackend.git", "private": true }
+      ],
       "caseStudy": {
-        "overview": "TheNigerianHotels is an active client project focused on hotel discovery and booking, with management tools for hotel owners.",
-        "problem": "Hotel discovery and reservation workflows can be fragmented, while hotel owners need a convenient way to advertise available accommodation and manage bookings.",
-        "solution": "The product direction is a centralized hotel marketplace where customers can discover hotels, make reservations and receive booking confirmation codes, while hotel owners manage their listings.",
-        "implementedFeatures": [],
-        "plannedFeatures": [
-          "Hotel registration and listing management",
-          "Location-based hotel discovery",
-          "Hotel search and filtering",
-          "Booking workflows",
-          "Booking confirmation codes",
-          "Hotel owner management features",
-          "Flutterwave payment integration"
+        "overview": "All Nigerian Hotels helps guests find accommodation across Nigeria, compare options and request a booking.",
+        "problem": "Guests need one place to search by location and dates, compare rooms and prices, and understand what happens after requesting a stay.",
+        "solution": "The Next.js site presents hotel listings and a location, date and guest search flow. Guests can request a stay and receive a booking code after hotel confirmation, with location links and an LLM assistant available to guide visitors.",
+        "implementedFeatures": [
+          "Hotel search by location and stay dates",
+          "Guest count selection",
+          "Room and price comparison",
+          "Booking requests and confirmation codes",
+          "Hotel location directions",
+          "LLM visitor assistance"
         ],
+        "plannedFeatures": [],
         "architecture": {
-          "label": "Current technical direction",
+          "label": "Implemented architecture",
           "details": [
-            "Next.js frontend with TypeScript and Tailwind CSS",
-            "Python and FastAPI",
-            "REST API architecture"
+            "Next.js and React frontend with TypeScript and CSS",
+            "Node.js and Express backend with REST APIs",
+            "LLM integration for visitor assistance",
+            "Hotel search and booking request workflows"
           ]
         },
-        "engineeringDecisions": null,
-        "technicalChallenges": null,
+        "engineeringDecisions": [
+          "Built a Next.js and React interface with a dedicated Express API for hotel discovery and booking requests.",
+          "Included location, check-in, check-out and guest inputs in the search flow, with LLM help for visitors."
+        ],
+        "technicalChallenges": [
+          "Connecting hotel discovery, booking steps and location details in a straightforward flow for guests."
+        ],
+        "currentDevelopmentFocus": null
+      }
+    },
+    {
+      "id": "spettcom",
+      "slug": "spettcom",
+      "name": "Spettcom",
+      "published": true,
+      "status": "live",
+      "category": "Business Website / Frontend Engineering",
+      "projectType": "client-project",
+      "role": "Frontend Software Engineer",
+      "description": "A responsive portfolio website for a sound and lighting business, presenting services, event work and quote requests.",
+      "technologies": [
+        { "name": "Next.js", "status": "implemented" },
+        { "name": "React", "status": "implemented" },
+        { "name": "TypeScript", "status": "implemented" },
+        { "name": "JavaScript", "status": "implemented" },
+        { "name": "CSS", "status": "implemented" }
+      ],
+      "image": {
+        "src": "/spettcomDisplayImage.png",
+        "alt": "Spettcom homepage featuring sound and stage lighting services"
+      },
+      "gallery": [],
+      "liveUrl": "https://www.spettcom.com.ng/",
+      "repositoryUrl": "https://github.com/bernard-ekoli/spettcom.git",
+      "caseStudy": {
+        "overview": "Spettcom provides sound systems, stage lighting and LED screen rentals for events across Nigeria. I built the business portfolio website as a frontend project.",
+        "problem": "The business needed a clear online presence to explain its event services, show its work and help customers request a quote.",
+        "solution": "Built a responsive Next.js website that organizes the company story, service offering, portfolio and contact actions into a direct customer journey.",
+        "implementedFeatures": [
+          "Responsive business landing page",
+          "Service and portfolio sections",
+          "Quote and contact calls to action",
+          "Mobile-friendly navigation"
+        ],
+        "plannedFeatures": [],
+        "architecture": {
+          "label": "Implemented frontend architecture",
+          "details": [
+            "Next.js and React page structure",
+            "TypeScript for typed components and page data",
+            "CSS styling for responsive layouts and visual hierarchy",
+            "Frontend-only implementation"
+          ]
+        },
+        "engineeringDecisions": [
+          "Focused the page structure on services, event work and quote requests so visitors can quickly understand the offering.",
+          "Used responsive layouts to keep the portfolio and contact actions usable on smaller screens."
+        ],
+        "technicalChallenges": [
+          "Presenting event services and visual work clearly across desktop and mobile layouts."
+        ],
+        "currentDevelopmentFocus": null
+      }
+    },
+    {
+      "id": "ekolix",
+      "slug": "ekolix",
+      "name": "EkoliX",
+      "published": true,
+      "status": "live",
+      "category": "Company Website / Frontend Engineering",
+      "projectType": "personal-product",
+      "role": "Founder and Frontend Software Engineer",
+      "description": "A terminal-inspired website for an independent software R&D company building web applications and developer tools.",
+      "technologies": [
+        { "name": "Next.js", "status": "implemented" },
+        { "name": "React", "status": "implemented" },
+        { "name": "TypeScript", "status": "implemented" },
+        { "name": "JavaScript", "status": "implemented" },
+        { "name": "CSS", "status": "implemented" }
+      ],
+      "image": {
+        "src": "/ekolixDisplayImage.png",
+        "alt": "EkoliX company homepage with its terminal-inspired software R&D design"
+      },
+      "gallery": [],
+      "liveUrl": "https://www.ekolix.com.ng/",
+      "repositoryUrl": null,
+      "repositories": [],
+      "caseStudy": {
+        "overview": "EkoliX Limited is an independent software research and development company focused on web applications and developer tools.",
+        "problem": "A new software company needed a distinctive web presence to explain its R&D focus and introduce its products.",
+        "solution": "Built a terminal-inspired company site that introduces EkoliX, presents featured products and gives visitors clear paths to explore and make contact.",
+        "implementedFeatures": [
+          "Company introduction and R&D positioning",
+          "Featured product showcase",
+          "About and contact navigation",
+          "Responsive visual presentation"
+        ],
+        "plannedFeatures": [],
+        "architecture": {
+          "label": "Implemented frontend architecture",
+          "details": [
+            "Next.js and React frontend",
+            "TypeScript for typed components and content",
+            "CSS for the terminal-inspired layout and responsive presentation",
+            "Frontend-focused company portfolio"
+          ]
+        },
+        "engineeringDecisions": [
+          "Used a terminal-inspired visual system to connect the company story with its software engineering focus.",
+          "Organized the page around company information, products and contact paths."
+        ],
+        "technicalChallenges": [
+          "Balancing a distinctive terminal aesthetic with readable content and clear navigation."
+        ],
         "currentDevelopmentFocus": null
       }
     }

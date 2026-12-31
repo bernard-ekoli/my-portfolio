@@ -198,6 +198,22 @@ function validateProject(value: unknown, index: number): asserts value is Projec
 
   validateExternalUrl(value.liveUrl, "liveUrl", projectId)
   validateExternalUrl(value.repositoryUrl, "repositoryUrl", projectId)
+  if (value.repositories !== undefined) {
+    if (!Array.isArray(value.repositories)) {
+      throw new Error(`Project "${projectId}" repositories must be an array.`)
+    }
+    value.repositories.forEach((repository, repositoryIndex) => {
+      if (
+        !isRecord(repository) ||
+        !isNonEmptyString(repository.label) ||
+        !isNonEmptyString(repository.url) ||
+        typeof repository.private !== "undefined" && typeof repository.private !== "boolean"
+      ) {
+        throw new Error(`Project "${projectId}" has an invalid repository at index ${repositoryIndex}.`)
+      }
+      validateExternalUrl(repository.url, `repositories[${repositoryIndex}]`, projectId)
+    })
+  }
   validateCaseStudy(value.caseStudy, projectId)
 }
 
@@ -252,7 +268,17 @@ const projectConfig = projectConfigData
 const projectsById = new Map(projectConfig.projects.map((project) => [project.id, project]))
 
 export function getPublishedProjects(): Project[] {
-  return projectConfig.projects.filter((project) => project.published)
+  const featuredOrder = new Map(
+    projectConfig.featuredProjects.map((id, index) => [id, index])
+  )
+
+  return projectConfig.projects
+    .filter((project) => project.published)
+    .sort(
+      (first, second) =>
+        (featuredOrder.get(first.id) ?? Number.POSITIVE_INFINITY) -
+        (featuredOrder.get(second.id) ?? Number.POSITIVE_INFINITY)
+    )
 }
 
 export function getFeaturedProjects(): Project[] {
@@ -262,6 +288,16 @@ export function getFeaturedProjects(): Project[] {
       const project = projectsById.get(id)
       return project?.published ? [project] : []
     })
+}
+
+export function getProjectRepositories(project: Project) {
+  if (project.repositories?.length) {
+    return project.repositories
+  }
+
+  return project.repositoryUrl
+    ? [{ label: "Repository", url: project.repositoryUrl }]
+    : []
 }
 
 export function getPublishedProjectBySlug(slug: string): Project | undefined {

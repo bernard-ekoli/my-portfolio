@@ -30,7 +30,7 @@ export async function generateMetadata({
   }
 
   return createPageMetadata({
-    title: `${project.name} — Project Case Study | Bernard Ekoli`,
+    title: `${project.name} - Project Case Study | Bernard Ekoli`,
     description: project.description,
     path: `/projects/${project.slug}`,
     type: "article",

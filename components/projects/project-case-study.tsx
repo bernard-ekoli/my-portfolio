@@ -1,6 +1,6 @@
 import { ExternalLink, Github } from "lucide-react"
 
-import { getProjectStatusLabel } from "@/lib/projects"
+import { getProjectRepositories, getProjectStatusLabel } from "@/lib/projects"
 import type { Project, ProjectImage, TechnologyStatus } from "@/types/project"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -73,6 +73,7 @@ function TechnologyGroup({
 export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   const { caseStudy } = project
   const architecture = caseStudy.architecture
+  const repositories = getProjectRepositories(project)
   const implementedFeatures =
     caseStudy.implementedFeatures?.filter((feature) => feature.trim()) ?? []
   const plannedFeatures =
@@ -129,7 +130,7 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             <ProjectPreview project={project} priority />
           )}
 
-          {(project.liveUrl || project.repositoryUrl) && (
+          {(project.liveUrl || repositories.length > 0) && (
             <div className="flex flex-wrap gap-3">
               {project.liveUrl && (
                 <Button asChild>
@@ -139,14 +140,14 @@ export function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
                   </a>
                 </Button>
               )}
-              {project.repositoryUrl && (
-                <Button asChild variant="outline">
-                  <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
-                    Repository
+              {repositories.map((repository) => (
+                <Button key={repository.url} asChild variant="outline">
+                  <a href={repository.url} target="_blank" rel="noopener noreferrer">
+                    {repository.label}{repository.private ? " (private)" : ""}
                     <Github aria-hidden="true" className="size-4" />
                   </a>
                 </Button>
-              )}
+              ))}
             </div>
           )}
         </header>

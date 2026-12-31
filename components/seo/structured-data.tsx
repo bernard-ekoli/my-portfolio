@@ -21,7 +21,7 @@ export function PortfolioStructuredData() {
   const website = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Bernard Ekoli — Portfolio",
+    name: "Bernard Ekoli - Portfolio",
     description:
       "Portfolio of Bernard Edet Ekoli, Full-Stack & Applied AI Engineer.",
     ...(siteUrl ? { url: siteUrl } : {}),

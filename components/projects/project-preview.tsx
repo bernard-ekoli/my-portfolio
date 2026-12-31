@@ -22,7 +22,7 @@ export function ProjectPreview({
           fill
           priority={priority}
           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 76rem"
-          className="object-cover"
+          className="object-contain"
         />
       ) : (
         <div

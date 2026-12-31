@@ -9,7 +9,7 @@ import './globals.css'
 
 const siteUrl = getSiteUrl()
 const homeMetadata = createPageMetadata({
-  title: 'Bernard Ekoli — Full-Stack & Applied AI Engineer',
+  title: 'Bernard Ekoli - Full-Stack & Applied AI Engineer',
   description:
     'Bernard Edet Ekoli is a Full-Stack & Applied AI Engineer building web applications, backend systems and AI-powered products.',
 })

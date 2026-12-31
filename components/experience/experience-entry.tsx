@@ -11,9 +11,9 @@ export function ExperienceEntryView({ entry }: { entry: ExperienceEntry }) {
     .filter((project) => project !== undefined)
 
   const period = entry.current
-    ? `${entry.startDate} — Present`
+    ? `${entry.startDate} - Present`
     : entry.endDate
-      ? `${entry.startDate} — ${entry.endDate}`
+      ? `${entry.startDate} - ${entry.endDate}`
       : entry.startDate
 
   return (

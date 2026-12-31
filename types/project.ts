@@ -13,6 +13,12 @@ export interface ProjectImage {
   caption?: string
 }
 
+export interface ProjectRepository {
+  label: string
+  url: string
+  private?: boolean
+}
+
 export interface ProjectArchitecture {
   label: string
   details: string[]
@@ -45,6 +51,7 @@ export interface Project {
   gallery: ProjectImage[]
   liveUrl: string | null
   repositoryUrl: string | null
+  repositories?: ProjectRepository[]
   caseStudy: ProjectCaseStudy
 }
 
