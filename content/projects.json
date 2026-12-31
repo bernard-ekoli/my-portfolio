@@ -349,9 +349,8 @@
         "alt": "EkoliX company homepage with its terminal-inspired software R&D design"
       },
       "gallery": [],
-      "liveUrl": "https://www.ekolix.com.ng/",
-      "repositoryUrl": null,
-      "repositories": [],
+      "liveUrl": "https://ekolix.vercel.app/",
+      "repositoryUrl": "https://github.com/bernard-ekoli/ekolix",
       "caseStudy": {
         "overview": "EkoliX Limited is an independent software research and development company focused on web applications and developer tools.",
         "problem": "A new software company needed a distinctive web presence to explain its R&D focus and introduce its products.",
